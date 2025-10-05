@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <string.h>
+
+void reverseWord(char *start, char *end) {
+    char temp;
+    while (start < end) {
+        temp = *start;
+        *start = *end;
+        *end = temp;
+        start++;
+        end--;
+    }
+}
+
+int main() {
+    char str[200];
+    char *wordStart = NULL;
+    int i = 0;
+
+    printf("Enter a sentence: ");
+    fgets(str, sizeof(str), stdin);
+
+    wordStart = str;
+    while (str[i] != '\0') {
+        if (str[i] == ' ' || str[i] == '\n') {
+            reverseWord(wordStart, &str[i - 1]);
+            wordStart = &str[i + 1];
+        }
+        i++;
+    }
+
+    printf("Reversed each word: %s", str);
+    return 0;
+}
